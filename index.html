@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #1a043d;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/heroimage.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 0 1rem;
+      flex-direction: column;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      margin: 0;
+    }
+
+    .hero .slogan {
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      background: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    .hero .cta-button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      color: #fff;
+      background: #ff6f61;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero .cta-button:hover {
+      background: #ff3b2f;
+    }
+
+    /* Categories Section */
+    section {
+      padding: 3rem 1rem;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .category {
+      background: #f4f4f4;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .category img {
+      width: 80px;
+      margin-bottom: 0.5rem;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: #eee;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 900px;
+    }
+
+    .close {
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #1a043d;
+    }
+
+    .close:hover {
+      color: #ff6f61;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 20px;
+    }
+
+    .product {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    }
+
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain; 
+       border-radius: 8px;
+        margin-bottom: 0.5rem;
+        background-color: #f4f4f4; 
+    }
+
+    .product h3 {
+      margin: 0.5rem 0 0;
+      font-size: 1.1rem;
+      color: #1a043d;
+    }
+
+    .product p {
+      font-weight: bold;
+      color: #ff6f61;
+      margin-top: 0.5rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(135deg, #1a043d, #4b0082);
+      color: #fff;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .contact h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact p {
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero .slogan {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <h1>Welcome to TechZone</h1>
+  <p class="slogan">Your One-Stop Shop for the Latest Tech Gadgets</p>
+  <button class="cta-button" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'});">Shop Now</button>
+</section>
+
+<!-- Categories Section -->
+<section id="categories">
+  <h2 style="text-align:center;">Shop by Category</h2>
+  <div class="categories">
+    <div class="category" onclick="openModal('laptops')">
+      <img src="images/laptop.png" alt="Laptops">
+      Laptops
+    </div>
+    <div class="category" onclick="openModal('smartphones')">
+      <img src="images/mobile-app.png" alt="Smartphones">
+      Smartphones
+    </div>
+    <div class="category" onclick="openModal('tablets')">
+      <img src="images/ipad.png" alt="Tablets">
+      Tablets
+    </div>
+    <div class="category" onclick="openModal('accessories')">
+      <img src="images/lan.png" alt="Accessories">
+      Accessories
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="categoryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <div class="products" id="modalProducts"></div>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p><img src="images/mail.png.png" alt="Email" style="width:20px;"> support@techzone.com</p>
+  <p><img src="images/call.png" alt="Phone" style="width:20px;"> +27 31 234 8945</p>
+  <p><img src="images/location.png" alt="Location" style="width:20px;"> 123 Tech Street, Johannesburg, South Africa</p>
+</section>
+
+<script>
+  const productsData = {
+    laptops: [
+      { name: "Dell XPS 13", price: "R15,000", img: "images/laptopdell.jpg" },
+      { name: "MacBook Pro", price: "R25,000", img: "images/macbook.jpg" },
+      { name: "HP Spectre x360", price: "R18,000", img: "images/laptophp.jpg" }
+    ],
+    smartphones: [
+      { name: "iPhone 16 Pro Max", price: "R20,000", img: "images/iphone16.jpg" },
+      { name: "Samsung Galaxy S25", price: "R18,000", img: "images/samsungs25.jpg" },
+      { name: "Google Pixel 7", price: "R16,000", img: "images/pixel7.jpg" }
+    ],
+    tablets: [
+      { name: "iPad Pro", price: "R14,000", img: "images/ipad.jpg" },
+      { name: "Samsung Galaxy Tab S8", price: "R12,000", img: "images/tabs8.jpg" },
+      { name: "Microsoft Surface Go", price: "R10,000", img: "images/surfacego.jpg" }
+    ],
+    accessories: [
+      { name: "Wireless Mouse", price: "R500", img: "images/mouse.jpg" },
+      { name: "LED Keyboard", price: "R700", img: "images/keyboard.jpg" },
+      { name: "Apple AirPods", price: "R1,200", img: "images/airpods.jpg" }
+    ]
+  };
+
+  function openModal(category) {
+    const modal = document.getElementById("categoryModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalProducts = document.getElementById("modalProducts");
+
+    modalTitle.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+    modalProducts.innerHTML = "";
+
+    productsData[category].forEach(product => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${product.img}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>${product.price}</p>
+      `;
+      modalProducts.appendChild(div);
+    });
+
+    modal.style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("categoryModal").style.display = "none";
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById("categoryModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
